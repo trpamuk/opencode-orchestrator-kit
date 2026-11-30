@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.3 - 2026-11-30
+
+- Verified compatibility with **OpenCode Desktop 2.4.3**
+- Panel `/health`, `/api/state`, `/api/models`, `/api/session-detail`, model test and retry pass on 2.4.3; OMO-slim 3.0.8 health check passes and `doctor.ps1` is fully green
+- No config or code changes were needed: 2.4.3 adds the Desktop Automations view, 11 new themes with WCAG 2.2 contrast, OpenMono as the default mono font, a keep-running-in-background notice, markdown agent `name` frontmatter, Code Mode `agent()`/`llm()` and MCP/ACP fixes
+- OpenCode now gzip-compresses request bodies sent to its endpoints; the panel's prompt and retry POST paths were explicitly verified against 2.4.3
+- Plugin `session.update` now respects the `archived` field, and subagent cost totals are fixed; both improve OMO-slim's native lifecycle integration
+- Updated the tested-version documentation and release/verify examples to 0.5.3
+
 ## 0.5.2 - 2026-11-26
 
 - Verified compatibility with **OpenCode Desktop 2.4.2**
