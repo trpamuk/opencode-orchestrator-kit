@@ -43,8 +43,11 @@ if (command === "opencode") {
     writeJson(target, template);
     process.exit(0);
   }
+  const existingPlugins = (existing.plugins || []).filter(
+    (plugin) => !/^oh-my-opencode-slim@/.test(plugin),
+  );
   const plugins = [
-    ...new Set([...(existing.plugins || []), ...(template.plugins || [])]),
+    ...new Set([...existingPlugins, ...(template.plugins || [])]),
   ];
   const merged = { ...existing, plugins };
   if (template.default_agent) merged.default_agent = template.default_agent;
@@ -72,6 +75,13 @@ if (command === "omo") {
     template.presets?.[existing.preset]
   ) {
     template.preset = existing.preset;
+  }
+  if (existing?.presets) {
+    for (const [name, preset] of Object.entries(existing.presets)) {
+      if (preset?.marketplace && template.presets?.[name]) {
+        template.presets[name].marketplace = preset.marketplace;
+      }
+    }
   }
   writeJson(target, template);
   process.exit(0);

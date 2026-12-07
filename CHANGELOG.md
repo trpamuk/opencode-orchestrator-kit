@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 - 2026-12-07
+
+- Updated to **OMO-slim 3.0.9**, which requires **OpenCode 2.4.3+**
+- Verified the OMO-slim 3.0.9 plugin and health check on OpenCode 2.4.5; updated the schema URL, plugin pin, doctor checks and CI checks
+- OMO-slim 3.0.9 preserves native prompts, loads Council seats on demand, adds `freshForIndependentWork` and `autoinvoke_skills`, updates sidebar colors and Herdr/Rex multiplexer support, and fixes the Bun-global config hook on non-Bun hosts
+- The default OMO config no longer references the optional marketplace reviewer squad (Arbiter, Paladin, Proctor, Hunter). A fresh install therefore cannot fail agent registration when those packages are not installed
+- `install.ps1` and `scripts/install-config.mjs` now preserve an existing marketplace activation when rewriting the OMO config; README documents the one-time marketplace install/enable commands
+- OpenCode 2.4.4/2.4.5 compatibility: MCP reconnect resilience, clean interrupted-stream handling, queued prompt and parent-wake fixes, last-session model fallback, the new question UI, automation "Run now", and subagent cost totals
+- Updated the tested-version documentation and release/verify examples to 0.6.0
+
 ## 0.5.3 - 2026-11-30
 
 - Verified compatibility with **OpenCode Desktop 2.4.3**

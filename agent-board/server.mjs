@@ -851,7 +851,7 @@ async function setProjectProfile(
   const name = projectPresetName(project);
   const config = {
     $schema:
-      "https://unpkg.com/oh-my-opencode-slim@3.0.8/oh-my-opencode-slim.schema.json",
+      "https://unpkg.com/oh-my-opencode-slim@3.0.9/oh-my-opencode-slim.schema.json",
     preset: name,
     presets: { [name]: cloned },
   };

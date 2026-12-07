@@ -252,7 +252,7 @@ if (Test-Path $targetConfig) {
     $existing = Get-Content $targetConfig -Raw | ConvertFrom-Json
     $newPlugins = @()
     if ($existing.PSObject.Properties.Name -contains "plugins") {
-      $newPlugins = @($existing.plugins)
+      $newPlugins = @($existing.plugins | Where-Object { $_ -notmatch '^oh-my-opencode-slim@' })
     }
     $newPlugins += @($template.plugins)
     $newPlugins = @($newPlugins | Select-Object -Unique)
@@ -334,22 +334,42 @@ if ($ClearModel) {
 Write-Step "OMO-slim, AGENTS.md ve board guard kuruluyor"
 $omoTarget = Join-Path $configDir "oh-my-opencode-slim.json"
 $preservedPreset = $null
+$preservedMarketplace = @{}
 if (Test-Path $omoTarget) {
   try {
     $existingOmo = Get-Content $omoTarget -Raw | ConvertFrom-Json
     if ($existingOmo.preset -in @("session", "opencode-go")) {
       $preservedPreset = $existingOmo.preset
     }
+    foreach ($name in @("session", "opencode-go")) {
+      $preset = $existingOmo.presets.PSObject.Properties[$name].Value
+      if ($preset -and $preset.PSObject.Properties.Name -contains "marketplace") {
+        $preservedMarketplace[$name] = $preset.marketplace
+      }
+    }
   } catch {
     # Gecersiz mevcut config kit config'i ile degistirilecek.
   }
 }
 Copy-Item (Join-Path $kitRoot "config\oh-my-opencode-slim.json") $omoTarget -Force
-if ($preservedPreset) {
+if ($preservedPreset -or $preservedMarketplace.Count -gt 0) {
   $newOmo = Get-Content $omoTarget -Raw | ConvertFrom-Json
-  $newOmo.preset = $preservedPreset
+  if ($preservedPreset) {
+    $newOmo.preset = $preservedPreset
+  }
+  foreach ($name in $preservedMarketplace.Keys) {
+    $targetPreset = $newOmo.presets.PSObject.Properties[$name].Value
+    if ($targetPreset) {
+      $targetPreset | Add-Member -NotePropertyName marketplace -NotePropertyValue $preservedMarketplace[$name] -Force
+    }
+  }
   Write-Utf8NoBom $omoTarget ($newOmo | ConvertTo-Json -Depth 100)
-  Write-Host "    mevcut OMO preset korundu: $preservedPreset" -ForegroundColor DarkGray
+  if ($preservedPreset) {
+    Write-Host "    mevcut OMO preset korundu: $preservedPreset" -ForegroundColor DarkGray
+  }
+  if ($preservedMarketplace.Count -gt 0) {
+    Write-Host "    mevcut marketplace aktivasyonu korundu: $($preservedMarketplace.Keys -join ', ')" -ForegroundColor DarkGray
+  }
 }
 Copy-Item (Join-Path $kitRoot "config\AGENTS.md") (Join-Path $configDir "AGENTS.md") -Force
 Copy-Item (Join-Path $kitRoot "config\orchestrator_append.md") (Join-Path $omoDir "orchestrator_append.md") -Force
