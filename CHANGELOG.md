@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 - 2026-12-10
+
+- Verified compatibility with **OpenCode Desktop 2.5.1** and **OMO-slim 3.0.9**
+- Panel `/health`, `/api/state`, `/api/models`, `/api/session-detail` and model test pass on 2.5.1; OMO-slim health check, 10-agent registration and marketplace agents are intact; `doctor.ps1` is fully green
+- No kit config or code changes were needed: 2.4.6/2.5.0/2.5.1 add media and attachment recovery, MCP connection pooling, Code Mode `classify` and session interrupt access, artifact providers, Copilot Auto tiers, server-wide Home search, model-picker sync and revert fixes
+- OpenCode 2.5.0 makes the `plugin.use` policy stricter for Git/URL sources; the kit uses a pinned npm plugin and does not configure that policy
+- Updated the tested-version documentation and release/verify examples to 0.6.1
+
 ## 0.6.0 - 2026-12-07
 
 - Updated to **OMO-slim 3.0.9**, which requires **OpenCode 2.4.3+**
